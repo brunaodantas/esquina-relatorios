@@ -45,7 +45,7 @@
 
   #panel-slot{display:flex;flex-direction:column;gap:14px}
   .panel{position:relative;display:flex;align-items:center;gap:28px;background:var(--card);border:1px solid var(--borda);border-radius:var(--raio);padding:28px 32px;overflow:hidden}
-  .panel::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:linear-gradient(180deg,#8b5cff,#2f8fff);border-radius:0 3px 3px 0}
+  .panel::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;background:linear-gradient(180deg,#ff6a3d,#ff3d8b);border-radius:0 3px 3px 0}
   .panel-date{flex:0 0 auto;width:120px;border-right:1px solid var(--borda);padding-right:24px}
   .panel-tag{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
   .panel-range{font-size:26px;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
@@ -63,10 +63,7 @@
   .note{margin-top:34px;border-top:1px solid var(--fio);padding-top:24px;color:var(--mudo);font-size:16px;max-width:760px}
   .note-t{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 
-  footer{margin-top:64px;padding:44px 0;text-align:center}
   section.lista .w{width:min(100% - 48px,1072px)}
-  footer img{display:block;margin:0 auto;height:26px;width:auto}
-  footer p{color:var(--mudo);font-size:14px;margin-top:14px;line-height:1.7}
 
   @media(max-width:820px){
     body{font-size:16px}
@@ -110,9 +107,11 @@
   </div>
 </section>
 
-<footer class="esc">
-  <img src="assets/esquina-cheia-branca.svg" alt="Esquina">
-  <p>Central de Relatórios, Esquina<br>Prefeitura de Hortolândia</p>
+<footer class="esq-rodape luz grao">
+  <div class="esq-wrap">
+    <span class="esq-logo" data-v="neon" data-anim="acende" data-repete></span>
+    <div class="lin"><span>central de relatórios, esquina</span><span>prefeitura de hortolândia</span></div>
+  </div>
 </footer>
 
 <script>
