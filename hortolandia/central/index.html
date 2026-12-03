@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="esquiner/esquiner.css?v=1">
 <style>
   :root{
     --carvao:#17161a;--papel:#eceae3;--bg:#f1efe8;--card:#fbfaf6;--fg:#17161a;--mudo:#5c5963;
@@ -19,7 +20,7 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--fonte);-webkit-font-smoothing:antialiased}
-  h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.045em;line-height:1.03;text-wrap:balance}
+  h2,h3{margin:0;font-weight:400;letter-spacing:-.045em;line-height:1.03;text-wrap:balance}
   p{margin:0} a{color:inherit;text-decoration:none}
   :focus-visible{outline:2px solid #005fcc;outline-offset:3px}
   .w{width:var(--w);margin-inline:auto}
@@ -31,21 +32,8 @@
   .px::after{left:calc(100% - var(--w));width:var(--w)}
   .px.escuro{--forca:.6}
 
-  nav{position:sticky;top:0;z-index:20;background:rgba(241,239,232,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--borda)}
-  nav .in{width:var(--w);margin:0 auto;height:64px;display:flex;align-items:center;gap:16px}
-  nav .marca{height:24px;width:auto}
-  nav .div{width:1px;height:22px;background:var(--fio)}
-  nav .cliente{font-weight:500;font-size:15px}
-  nav .cliente span{display:block;font-size:13px;color:var(--mudo);font-weight:400}
 
   .esc{--mudo:#a29fab;background:var(--noite);color:var(--cl)}
-  .hero{padding:72px 0 80px}
-  .hero-logo{display:block;height:46px;width:auto;max-width:220px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 10px;margin-bottom:40px}
-  .eyebrow{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mudo)}
-  h1{font-size:clamp(40px,6vw,88px);margin:18px 0 22px;font-weight:700;text-transform:uppercase;letter-spacing:-.03em;word-spacing:.08em;line-height:1.03}
-  h1 .sf{display:block;width:fit-content;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.08em;background:linear-gradient(90deg,#8b5cff,#2f8fff);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
-  .hero p{color:#c9c6d0;max-width:640px;font-size:18px}
-  .hero #report-count{margin-top:10px;color:var(--mudo)}
 
   section.lista{padding:56px 0 24px}
   .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
@@ -76,7 +64,8 @@
   .note-t{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 
   footer{margin-top:64px;padding:44px 0;text-align:center}
-  footer img{height:26px;width:auto}
+  section.lista .w{width:min(100% - 48px,1072px)}
+  footer img{display:block;margin:0 auto;height:26px;width:auto}
   footer p{color:var(--mudo);font-size:14px;margin-top:14px;line-height:1.7}
 
   @media(max-width:820px){
@@ -91,25 +80,26 @@
 </head>
 <body>
 
-<nav>
-  <div class="in">
-    <img class="marca" src="assets/esquina-degrade-para-fundo-claro.svg" alt="Esquina">
-    <div class="div"></div>
-    <div class="cliente">Prefeitura de Hortolândia<span>Central de relatórios</span></div>
+<header class="esq-barra">
+  <div class="esq-wrap">
+    <a href="#topo" aria-label="esquina, voltar ao topo"><span class="esq-logo" data-v="contorno" data-anim="abre"></span></a>
+    <nav aria-label="seções"><a href="#relatorios">Relatórios</a></nav>
   </div>
-</nav>
+</header>
 
-<section class="hero esc">
-  <div class="w">
-    <img src="../semanal/assets/logoPMH.png" class="hero-logo" alt="Prefeitura de Hortolândia">
-    <div class="eyebrow">Meta Ads &middot; YouTube &middot; TikTok &middot; 2026</div>
-    <h1>Central de<span class="sf">relatórios</span></h1>
-    <p>Todos os relatórios de performance da Prefeitura de Hortolândia reunidos em um só lugar, organizados por mês, do mais recente para o mais antigo.</p>
-    <p id="report-count">19 relatórios disponíveis.</p>
+<section class="esq-capa luz grao" id="topo" style="min-height:62svh">
+  <div class="esq-sup" data-v="neon" aria-hidden="true"></div>
+  <div class="esq-wrap">
+    <div class="esq-meio">
+      <div class="esq-parceiros" data-rev><img src="../semanal/assets/logoPMH.png" alt="Prefeitura de Hortolândia" style="height:54px;width:auto;max-width:240px;object-fit:contain;background:#fff;border-radius:10px;padding:6px 10px;margin-bottom:22px"></div>
+      <h1 class="esq-h1" data-rev="sobe">Central de <span class="px">relatórios</span></h1>
+      <p class="esq-sub" data-rev style="--d:.15s">Todos os relatórios de performance da Prefeitura de Hortolândia reunidos em um só lugar, organizados por mês, do mais recente para o mais antigo.</p>
+      <p class="esq-sub" id="report-count" style="margin-top:10px">19 relatórios disponíveis.</p>
+    </div>
   </div>
 </section>
 
-<section class="lista">
+<section class="lista" id="relatorios">
   <div class="w">
     <div class="tabs" id="tabs"></div>
     <div id="panel-slot"></div>
@@ -520,5 +510,6 @@ function renderPanel(){
 renderTabs(); renderPanel();
 </script>
 
+<script src="esquiner/esquiner.js?v=1"></script>
 </body>
 </html>
